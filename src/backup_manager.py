@@ -58,6 +58,17 @@ class BackupManager:
                     '--inserts',
                     '--column-inserts'
                 ])
+        else:
+            # For full backups, include schema with DROP and CREATE statements
+            cmd.extend([
+                '--clean',  # Include DROP statements
+                '--create',  # Include CREATE DATABASE statement
+                '--if-exists',  # Use IF EXISTS in DROP statements
+                '--no-owner',  # Don't output ownership commands
+                '--no-privileges',  # Don't output privilege commands
+                '--inserts',  # Use INSERT statements instead of COPY
+                '--column-inserts'  # Include column names in INSERT statements
+            ])
         
         cmd.extend([
             f'--file={output_file}'
